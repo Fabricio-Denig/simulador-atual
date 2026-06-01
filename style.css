@@ -243,13 +243,14 @@ button {
   border-color: rgba(120, 220, 255, 0.45);
   box-shadow: 0 10px 22px rgba(0, 140, 255, 0.18);
 }
+
 .header__link-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 25px;
   height: 25px;
-  color: #7ff0c8;
+  color: #7db7ff;
   flex-shrink: 0;
 }
 
@@ -973,4 +974,19 @@ button {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+#megasac-button {
+  background:
+    url("https://cdn-icons-png.flaticon.com/512/733/733585.png")
+    center center / 70% 70%
+    no-repeat
+    #ffffff !important;
+
+  border-radius: 50% !important;
+  width: 58px !important;
+  height: 58px !important;
+
+  box-shadow: 0 10px 25px rgba(0, 255, 150, 0.22) !important;
+  border: 2px solid rgba(255, 255, 255, 0.75) !important;
 }

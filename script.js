@@ -51,9 +51,7 @@ function clearError(input) {
 }
 
 function validateName(input) {
-  const value = input.value.trim();
-
-  if (value.length < 3) {
+  if (input.value.trim().length < 3) {
     setError(input, "Digite seu nome completo.");
     return false;
   }
@@ -74,25 +72,8 @@ function validatePhone(input) {
   return true;
 }
 
-function validateSelect(input, message) {
-  if (!input.value) {
-    setError(input, message);
-    return false;
-  }
-
-  clearError(input);
-  return true;
-}
-
-if (phoneInput) {
-  phoneInput.addEventListener("input", (event) => {
-    event.target.value = formatPhone(event.target.value);
-  });
-}
-
 function validateEmail(input) {
   const value = input.value.trim();
-
   const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!regex.test(value)) {
@@ -104,10 +85,40 @@ function validateEmail(input) {
   return true;
 }
 
+function validateSelect(input, message) {
+  if (!input.value) {
+    setError(input, message);
+    return false;
+  }
+
+  clearError(input);
+  return true;
+}
+
+function setSubmitLoading(button, isLoading) {
+  if (!button) return;
+
+  button.disabled = isLoading;
+  button.style.opacity = isLoading ? "0.75" : "1";
+  button.style.cursor = isLoading ? "not-allowed" : "pointer";
+
+  const text = button.querySelector(".form__submit-text");
+  if (text) {
+    text.textContent = isLoading ? "Enviando..." : "Simular Agora";
+  }
+}
+
+if (phoneInput) {
+  phoneInput.addEventListener("input", (event) => {
+    event.target.value = formatPhone(event.target.value);
+  });
+}
+
 if (form) {
   const nameInput = form.querySelector("#nome");
   const emailInput = form.querySelector("#email");
   const valueInput = form.querySelector("#valor");
+  const submitButton = form.querySelector(".form__submit");
 
   [nameInput, phoneInput, emailInput, valueInput].forEach((input) => {
     input.addEventListener("input", () => clearError(input));
@@ -131,13 +142,22 @@ if (form) {
       nome: nameInput.value.trim(),
       telefone: phoneInput.value.trim(),
       email: emailInput.value.trim(),
-      valor: valueInput.value
+      valor_desejado: valueInput.value
     };
+
+    setSubmitLoading(submitButton, true);
 
     console.log("Lead capturado:", payload);
     showToast("Simulação enviada com sucesso.");
 
-    form.reset();
-    [nameInput, phoneInput, emailInput, valueInput].forEach((input) => clearError(input));
+    setTimeout(() => {
+      form.reset();
+
+      [nameInput, phoneInput, emailInput, valueInput].forEach((input) =>
+        clearError(input)
+      );
+
+      setSubmitLoading(submitButton, false);
+    }, 1500);
   });
 }
